@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071320" />
+  <meta name="description" content="Pizarra 5: aplicación web mobile-first con secciones dedicadas de Fútbol 5 Infantiles Competitivo y Futsal." />
+  <title>Pizarra 5 — F5 Infantiles &amp; Futsal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Franja celeste y blanca superior inspirada en Racing Club de Avellaneda -->
+    <div class="academia-ribbon" aria-hidden="true"></div>
+
+    <!-- Cabecera principal -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" role="banner">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 38 40" width="34" height="36" fill="none">
+              <defs>
+                <clipPath id="rc-shield">
+                  <path d="M19 2 L35 7 V21 C35 30 27 36 19 39 C11 36 3 30 3 21 V7 Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#rc-shield)">
+                <rect x="3" y="2" width="32" height="37" fill="#FFFFFF" />
+                <rect x="3" y="2" width="6.4" height="37" fill="#38BDF8" />
+                <rect x="15.8" y="2" width="6.4" height="37" fill="#38BDF8" />
+                <rect x="28.6" y="2" width="6.4" height="37" fill="#38BDF8" />
+                <rect x="3" y="2" width="32" height="9" fill="#0B2545" />
+              </g>
+              <path d="M19 2 L35 7 V21 C35 30 27 36 19 39 C11 36 3 30 3 21 V7 Z" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="19" y="9.2" text-anchor="middle" font-size="6.4" font-weight="900" fill="#FFFFFF" font-family="sans-serif">P5</text>
+              <circle cx="19" cy="24" r="6.5" fill="#071320" stroke="#FBBF24" stroke-width="1.5" />
+              <text x="19" y="27" text-anchor="middle" font-size="9" font-weight="900" fill="#38BDF8" font-family="sans-serif">5</text>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Pizarra <span>5</span></h1>
+            <p class="brand-sub">F5 Infantiles &amp; Futsal</p>
+          </div>
+        </div>
+
+        <!-- Navegación escritorio -->
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <button class="nav-btn active" data-tab="f5-infantiles" type="button">
+            ⚽ F5 Infantiles
+          </button>
+          <button class="nav-btn" data-tab="futsal" type="button">
+            🏟️ Futsal
+          </button>
+          <button class="nav-btn" data-tab="builder" type="button">
+            Armar Sesión
+            <span class="nav-badge" id="desktop-session-badge" hidden>0</span>
+          </button>
+          <button class="nav-btn" data-tab="favorites" type="button">
+            Favoritos
+            <span class="nav-badge" id="desktop-fav-badge" hidden>0</span>
+          </button>
+          <button class="nav-btn nav-btn-accent" data-tab="create" type="button">+ Nuevo</button>
+        </nav>
+
+        <!-- Acceso directo al cronómetro desde la cabecera -->
+        <button id="btn-open-timer-header" class="btn-icon-pill" type="button" title="Abrir cronómetro de la sesión actual">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round" />
+          </svg>
+          <span>Cancha</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <!-- ==================== VISTA 1: CATÁLOGO DIVIDIDO EN 2 SECCIONES (F5 INFANTILES / FUTSAL) ==================== -->
+      <section id="view-catalog" class="view active" aria-labelledby="catalog-heading">
+        <!-- Selector visual de las 2 secciones principales -->
+        <div class="section-switcher" role="tablist" aria-label="Elegir sección de entrenamiento">
+          <button
+            id="switch-f5-infantiles"
+            class="section-pill active"
+            data-section-switch="f5-infantiles"
+            type="button"
+            role="tab"
+            aria-selected="true"
+          >
+            <div class="section-pill-top">
+              <span class="section-pill-tag tag-celeste">Sección 1</span>
+              <span class="section-pill-count" id="count-f5-infantiles">16</span>
+            </div>
+            <strong>Fútbol 5 Infantiles</strong>
+            <small>Competitivo · Jugadas preparadas y técnica</small>
+          </button>
+
+          <button
+            id="switch-futsal"
+            class="section-pill"
+            data-section-switch="futsal"
+            type="button"
+            role="tab"
+            aria-selected="false"
+          >
+            <div class="section-pill-top">
+              <span class="section-pill-tag tag-royal">Sección 2</span>
+              <span class="section-pill-count" id="count-futsal">18</span>
+            </div>
+            <strong>Futsal Completo</strong>
+            <small>Táctica 40×20 · Suela, transiciones y pelota parada</small>
+          </button>
+        </div>
+
+        <!-- Banner dinámico de la sección activa -->
+        <div id="section-hero" class="section-hero hero-f5">
+          <div class="section-hero-text">
+            <span id="section-hero-eyebrow" class="eyebrow">Fútbol 5 · Infantiles Competitivo</span>
+            <h2 id="catalog-heading">Fútbol 5 Infantiles Competitivo</h2>
+            <p id="section-hero-subtitle" class="section-subtitle">
+              Ejercicios pensados para dominar el torneo de 5 jugadores: juego por el piso, presión alta y jugadas preparadas letales.
+            </p>
+            <div id="tournament-rules-strip" class="tournament-rules-strip" aria-label="Reglas oficiales del torneo F5 Infantiles">
+              <span class="rule-pill">⚽ 5 jugadores (AR + 4)</span>
+              <span class="rule-pill rule-pill-gold">🎯 Gol solo adentro de la zona</span>
+              <span class="rule-pill">⚡ Tiro libre: tocando y definiendo en zona</span>
+            </div>
+          </div>
+          <div class="section-hero-actions">
+            <button id="btn-hero-setpieces" class="btn btn-gold btn-sm" type="button">⭐ Jugadas preparadas</button>
+            <button id="btn-hero-movement" class="btn btn-emerald btn-sm" type="button">🏃 Juego por el piso</button>
+            <button id="btn-hero-autogen" class="btn btn-primary btn-sm" type="button">🏆 Clase Torneo 60 min</button>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda y toggle de filtros -->
+        <div class="search-bar-wrap">
+          <div class="search-input-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Buscar en esta sección (ej. córner, lateral, rondo, pívot, suela)..."
+              autocomplete="off"
+              aria-label="Buscar ejercicios"
+            />
+            <button id="btn-clear-search" class="btn-clear-input" type="button" hidden aria-label="Limpiar búsqueda">&times;</button>
+          </div>
+
+          <button id="btn-toggle-filters" class="btn btn-secondary filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filters-panel">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" stroke-linecap="round" />
+            </svg>
+            <span>Filtros</span>
+            <span id="active-filters-count" class="count-pill" hidden>0</span>
+          </button>
+        </div>
+
+        <!-- Chips rápidos de objetivo (incluye Jugadas preparadas) -->
+        <div class="quick-objectives" id="quick-objectives" role="group" aria-label="Filtro rápido por objetivo"></div>
+
+        <!-- Subfiltros específicos de pelota parada (Laterales, Córners, Tiros libres) -->
+        <div id="setpiece-subfilters" class="subfilters-bar" hidden role="group" aria-label="Filtrar tipo de jugada preparada"></div>
+
+        <!-- Panel de filtros combinables -->
+        <div id="filters-panel" class="filters-panel" hidden>
+          <div class="filters-grid">
+            <div class="filter-group" id="filter-group-categoria">
+              <label class="filter-label">Categoría / Nivel</label>
+              <div class="chip-group" id="filter-categoria"></div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Jugadores disponibles <small>(mín. requerido &le; N)</small></label>
+              <div class="chip-group" id="filter-jugadores"></div>
+            </div>
+
+            <div class="filter-group filter-group-wide">
+              <label class="filter-label">Materiales <small>(combinables)</small></label>
+              <div class="chip-group" id="filter-materiales"></div>
+            </div>
+          </div>
+
+          <div class="filters-footer">
+            <button id="btn-reset-filters" class="btn btn-ghost" type="button">Limpiar todos los filtros</button>
+            <button id="btn-close-filters" class="btn btn-primary btn-sm" type="button">Ver resultados</button>
+          </div>
+        </div>
+
+        <!-- Resumen de resultados -->
+        <div class="results-meta">
+          <span id="results-count">Cargando ejercicios...</span>
+          <button id="btn-reset-filters-inline" class="link-btn" type="button" hidden>Quitar filtros</button>
+        </div>
+
+        <!-- Grilla de tarjetas -->
+        <div id="drills-grid" class="drills-grid" aria-live="polite"></div>
+
+        <!-- Estado vacío -->
+        <div id="catalog-empty" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">⚽</div>
+          <h3>No encontramos ejercicios con esos filtros</h3>
+          <p>Probá ampliar la cantidad de jugadores o quitar algún filtro de material u objetivo.</p>
+          <button id="btn-empty-reset" class="btn btn-primary" type="button">Mostrar toda la sección</button>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA 2: ARMAR ENTRENAMIENTO ==================== -->
+      <section id="view-builder" class="view" aria-labelledby="builder-heading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="builder-heading">Armar entrenamiento</h2>
+            <p class="section-subtitle">Armá tu sesión bloque por bloque o generá una clase de 60 minutos para F5 Infantiles o Futsal.</p>
+          </div>
+        </div>
+
+        <!-- Panel del Generador Automático de 60 minutos -->
+        <div class="card generator-card">
+          <div class="generator-header">
+            <div>
+              <span class="eyebrow">Generador inteligente · 60 minutos</span>
+              <h3>Sesión automática por sección</h3>
+            </div>
+            <button id="btn-generate-session" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Generar 60 min</span>
+            </button>
+          </div>
+
+          <div class="generator-controls">
+            <div class="field-compact">
+              <label for="gen-seccion">Sección</label>
+              <select id="gen-seccion">
+                <option value="f5-infantiles">F5 Infantiles Competitivo</option>
+                <option value="futsal">Futsal Completo</option>
+              </select>
+            </div>
+            <div class="field-compact">
+              <label for="gen-categoria">Categoría</label>
+              <select id="gen-categoria">
+                <option value="">Todas en la sección</option>
+                <option value="Infantiles">Infantiles</option>
+                <option value="Juveniles">Juveniles</option>
+                <option value="Adultos">Adultos</option>
+              </select>
+            </div>
+            <div class="field-compact">
+              <label for="gen-jugadores">Jugadores</label>
+              <select id="gen-jugadores">
+                <option value="12">Hasta 12</option>
+                <option value="10" selected>Hasta 10</option>
+                <option value="8">Hasta 8</option>
+                <option value="6">Hasta 6</option>
+              </select>
+            </div>
+            <div class="field-compact">
+              <label for="gen-enfoque">Enfoque principal</label>
+              <select id="gen-enfoque">
+                <option value="torneo">🏆 Plan Torneo 5v5 (Zona + Pelota Parada)</option>
+                <option value="jugadas">⭐ Pelota Parada (Laterales / Córners / TL)</option>
+                <option value="movimientos">🏃 Juego por el piso y Movimientos</option>
+                <option value="equilibrado">Equilibrado</option>
+                <option value="tecnica">Técnica (Pase / Conducción)</option>
+                <option value="tactica">Presión y Táctica</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen de duración y acciones de la sesión -->
+        <div class="card session-summary-bar">
+          <div class="session-progress-info">
+            <div class="session-time-row">
+              <span class="session-total-label">Duración total</span>
+              <strong id="builder-total-minutes" class="session-total-value">0 min</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="builder-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="builder-status-hint" class="session-hint">Objetivo recomendado: 60 min (4 bloques)</span>
+          </div>
+
+          <div class="session-actions">
+            <button id="btn-launch-timer" class="btn btn-primary btn-lg" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" />
+              </svg>
+              <span>Cronómetro en cancha</span>
+            </button>
+            <button id="btn-save-session" class="btn btn-secondary" type="button">Guardar favorita</button>
+            <button id="btn-clear-session" class="btn btn-ghost btn-danger-text" type="button">Vaciar</button>
+          </div>
+        </div>
+
+        <!-- Los 4 bloques del entrenamiento -->
+        <div id="builder-blocks" class="builder-blocks"></div>
+      </section>
+
+      <!-- ==================== VISTA 3: FAVORITOS / MIS SESIONES ==================== -->
+      <section id="view-favorites" class="view" aria-labelledby="favorites-heading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="favorites-heading">Sesiones favoritas</h2>
+            <p class="section-subtitle">Tus entrenamientos guardados en este dispositivo, listos para llevar a la cancha.</p>
+          </div>
+        </div>
+
+        <div id="favorites-list" class="favorites-list"></div>
+
+        <div id="favorites-empty" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">📋</div>
+          <h3>Todavía no guardaste sesiones</h3>
+          <p>Armá un entrenamiento o generá una sesión automática de 60 minutos y guardala acá para reutilizarla cuando quieras.</p>
+          <button id="btn-go-builder-from-fav" class="btn btn-primary" type="button">Ir a Armar Entrenamiento</button>
+        </div>
+
+        <!-- Sección de ejercicios propios -->
+        <div class="card custom-summary-card">
+          <div class="custom-summary-header">
+            <div>
+              <h3>Tus ejercicios propios</h3>
+              <p id="custom-drills-summary" class="section-subtitle">0 ejercicios creados por vos.</p>
+            </div>
+            <button id="btn-go-create-from-fav" class="btn btn-secondary btn-sm" type="button">+ Crear ejercicio</button>
+          </div>
+          <div id="custom-drills-list" class="custom-drills-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA 4: CREAR EJERCICIO PROPIO ==================== -->
+      <section id="view-create" class="view" aria-labelledby="create-heading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="create-heading">Crear ejercicio propio</h2>
+            <p class="section-subtitle">Sumá tus propios ejercicios o jugadas preparadas a la sección de F5 Infantiles o a Futsal.</p>
+          </div>
+        </div>
+
+        <form id="custom-drill-form" class="card form-card" novalidate>
+          <input type="hidden" id="drill-edit-id" value="" />
+
+          <div class="form-grid">
+            <div class="form-field form-field-full">
+              <label for="drill-titulo">Nombre del ejercicio o jugada *</label>
+              <input id="drill-titulo" type="text" required maxlength="90" placeholder="Ej: Córner preparado con bloqueo al primer palo" />
+            </div>
+
+            <div class="form-field">
+              <label for="drill-seccion">Sección de la app *</label>
+              <select id="drill-seccion" required>
+                <option value="f5-infantiles">Fútbol 5 Infantiles Competitivo</option>
+                <option value="futsal">Futsal Completo</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="drill-objetivo">Objetivo principal *</label>
+              <select id="drill-objetivo" required>
+                <option value="Juego por el piso y Movimientos">Juego por el piso y Movimientos</option>
+                <option value="Jugadas preparadas">Jugadas preparadas</option>
+                <option value="Entrada en calor">Entrada en calor</option>
+                <option value="Pase y control">Pase y control</option>
+                <option value="Conducción">Conducción</option>
+                <option value="Definición">Definición</option>
+                <option value="Transiciones/Táctica">Transiciones/Táctica</option>
+                <option value="Juegos lúdicos">Juegos lúdicos</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="drill-duracion">Duración sugerida (min) *</label>
+              <input id="drill-duracion" type="number" min="3" max="45" value="15" required />
+            </div>
+
+            <div class="form-field">
+              <label for="drill-jug-min">Jugadores mínimos *</label>
+              <input id="drill-jug-min" type="number" min="2" max="20" value="6" required />
+            </div>
+
+            <div class="form-field">
+              <label for="drill-jug-max">Jugadores máximos *</label>
+              <input id="drill-jug-max" type="number" min="2" max="24" value="12" required />
+            </div>
+
+            <div class="form-field form-field-full">
+              <label>Categorías / Niveles *</label>
+              <div class="checkbox-pills">
+                <label class="check-pill">
+                  <input type="checkbox" name="categoria" value="Infantiles" checked />
+                  <span>Infantiles</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="categoria" value="Juveniles" />
+                  <span>Juveniles</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="categoria" value="Adultos" />
+                  <span>Adultos</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label>Materiales</label>
+              <div class="checkbox-pills">
+                <label class="check-pill"><input type="checkbox" name="material" value="Pelotas" checked /><span>Pelotas</span></label>
+                <label class="check-pill"><input type="checkbox" name="material" value="Conos" checked /><span>Conos</span></label>
+                <label class="check-pill"><input type="checkbox" name="material" value="Pecheras" /><span>Pecheras</span></label>
+                <label class="check-pill"><input type="checkbox" name="material" value="Arcos" /><span>Arcos</span></label>
+                <label class="check-pill"><input type="checkbox" name="material" value="Escalera" /><span>Escalera</span></label>
+                <label class="check-pill"><input type="checkbox" name="material" value="Aros" /><span>Aros</span></label>
+              </div>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="drill-descripcion">Descripción clara del ejercicio o jugada *</label>
+              <textarea id="drill-descripcion" rows="4" required placeholder="Explicá la ubicación inicial, la seña o disparador, movimientos y definición..."></textarea>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="drill-claves">Claves del entrenador <small>(opcional, una por línea)</small></label>
+              <textarea id="drill-claves" rows="2" placeholder="Ej: Coordinar la señal con la mano&#10;Definir raso al segundo palo"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="drill-facil">Variante para bajar dificultad *</label>
+              <textarea id="drill-facil" rows="2" required placeholder="Ej: Practicar primero sin oposición hasta mecanizar tiempos."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="drill-dificil">Variante para subir dificultad *</label>
+              <textarea id="drill-dificil" rows="2" required placeholder="Ej: Sumar defensa real y opción B si tapan el pase."></textarea>
+            </div>
+
+            <!-- Selector de diagrama SVG con vista previa -->
+            <div class="form-field form-field-full">
+              <label for="drill-diagram-preset">Diagrama de cancha</label>
+              <select id="drill-diagram-preset">
+                <option value="movimientoPiso">Juego por el piso: Pasar y picar</option>
+                <option value="perfilamiento">Perfilamiento abierto y pase interior</option>
+                <option value="jugadaCorner">Jugada preparada (Córner / Bloqueo)</option>
+                <option value="jugadaLateral">Jugada preparada (Lateral al segundo palo)</option>
+                <option value="rondo">Rondo / Posesión en cuadrado</option>
+                <option value="pases">Circuito de pases y triangulación</option>
+                <option value="duelo1v1">Duelo 1 vs 1 con definición</option>
+                <option value="definicion2v1">Oleadas 2 vs 1 con arquero</option>
+                <option value="transicion">Transición 3 vs 2 cancha completa</option>
+                <option value="reducido">Partido reducido con arcos</option>
+              </select>
+              <div id="custom-diagram-preview" class="diagram-preview-box"></div>
+            </div>
+          </div>
+
+          <div id="form-error" class="form-error" hidden role="alert"></div>
+
+          <div class="form-actions">
+            <button id="btn-cancel-edit" class="btn btn-ghost" type="button" hidden>Cancelar edición</button>
+            <button type="submit" id="btn-submit-drill" class="btn btn-primary btn-lg">Guardar en mi pizarra</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Navegación inferior fija para móviles (5 accesos rápidos) -->
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+      <button class="bottom-nav-btn active" data-tab="f5-infantiles" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7l3 2.2-1.1 3.6H10.1L9 9.2z" />
+        </svg>
+        <span>F5 Inf.</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="futsal" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <span>Futsal</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="builder" type="button">
+        <span class="bottom-nav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" stroke-linecap="round" />
+          </svg>
+          <span class="dot-badge" id="mobile-session-badge" hidden>0</span>
+        </span>
+        <span>Armar</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="favorites" type="button">
+        <span class="bottom-nav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 17.3l-5.8 3.2 1.1-6.5L2.6 9.5l6.5-.9L12 2.7l2.9 5.9 6.5.9-4.7 4.5 1.1 6.5z" stroke-linejoin="round" />
+          </svg>
+          <span class="dot-badge" id="mobile-fav-badge" hidden>0</span>
+        </span>
+        <span>Favs</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="create" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v8M8 12h8" stroke-linecap="round" />
+        </svg>
+        <span>+ Nuevo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL DETALLE DE EJERCICIO ==================== -->
+  <div id="modal-detail" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="detail-objective-badge" class="badge badge-accent"></span>
+          <h3 id="detail-title"></h3>
+        </div>
+        <button class="btn-icon-close" data-close-modal="modal-detail" type="button" aria-label="Cerrar detalle">&times;</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+      <div id="detail-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL SELECTOR DE EJERCICIO PARA BLOQUE ==================== -->
+  <div id="modal-picker" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span id="picker-subtitle" class="eyebrow"></span>
+          <h3 id="picker-title">Elegir ejercicio</h3>
+        </div>
+        <button class="btn-icon-close" data-close-modal="modal-picker" type="button" aria-label="Cerrar selector">&times;</button>
+      </div>
+      <div class="picker-toolbar">
+        <input id="picker-search" type="search" placeholder="Filtrar ejercicio por nombre..." aria-label="Buscar ejercicio para el bloque" />
+        <div class="picker-toggles-row">
+          <label class="toggle-inline">
+            <input id="picker-show-all" type="checkbox" />
+            <span>Todos los objetivos</span>
+          </label>
+          <label class="toggle-inline">
+            <input id="picker-both-sections" type="checkbox" />
+            <span>Incluir ambas secciones</span>
+          </label>
+        </div>
+      </div>
+      <div id="picker-list" class="modal-body picker-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL GUARDAR SESIÓN FAVORITA ==================== -->
+  <div id="modal-save-session" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="save-session-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <h3 id="save-session-title">Guardar sesión en favoritos</h3>
+        <button class="btn-icon-close" data-close-modal="modal-save-session" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="save-session-form" class="modal-body">
+        <div class="form-field">
+          <label for="session-name-input">Nombre de la sesión *</label>
+          <input id="session-name-input" type="text" required maxlength="80" placeholder="Ej: F5 Infantiles - Jugadas Preparadas" />
+        </div>
+        <div class="form-field">
+          <label for="session-notes-input">Notas del entrenador <small>(opcional)</small></label>
+          <textarea id="session-notes-input" rows="3" placeholder="Ej: Traer 8 pelotas y pecheras celestes y blancas."></textarea>
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-save-session">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar sesión</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CRONÓMETRO MODO CANCHA ==================== -->
+  <div id="modal-timer" class="timer-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="timer-drill-title">
+    <div class="timer-shell">
+      <header class="timer-topbar">
+        <button id="btn-close-timer" class="btn btn-ghost btn-sm" type="button">&larr; Volver</button>
+        <span id="timer-block-indicator" class="badge badge-accent">Bloque 1 de 4</span>
+        <button id="btn-timer-sound" class="btn btn-secondary btn-sm" type="button" aria-pressed="true">🔊 Sonido</button>
+      </header>
+
+      <div class="timer-main">
+        <p id="timer-block-name" class="timer-block-label">Entrada en calor</p>
+        <h2 id="timer-drill-title" class="timer-drill-title">Nombre del ejercicio</h2>
+
+        <!-- Reloj gigante -->
+        <div class="timer-clock-card">
+          <div id="timer-display" class="timer-digits">10:00</div>
+          <div class="timer-progress-track" aria-hidden="true">
+            <div id="timer-progress-bar" class="timer-progress-bar" style="width: 100%"></div>
+          </div>
+          <div class="timer-sub-row">
+            <span id="timer-state-text">Listo para empezar</span>
+            <span id="timer-total-remaining">Total restante: 60 min</span>
+          </div>
+        </div>
+
+        <!-- Controles grandes para usar en cancha -->
+        <div class="timer-controls">
+          <button id="btn-timer-toggle" class="btn btn-primary btn-timer-main" type="button">Iniciar</button>
+          <div class="timer-secondary-controls">
+            <button id="btn-timer-prev" class="btn btn-secondary" type="button">&laquo; Anterior</button>
+            <button id="btn-timer-reset" class="btn btn-secondary" type="button">Reiniciar</button>
+            <button id="btn-timer-add1" class="btn btn-secondary" type="button">+1 min</button>
+            <button id="btn-timer-next" class="btn btn-secondary" type="button">Siguiente &raquo;</button>
+          </div>
+        </div>
+
+        <!-- Ficha rápida desplegable -->
+        <details class="timer-drill-details" open>
+          <summary>Ver pizarra y claves del ejercicio actual</summary>
+          <div id="timer-drill-diagram" class="timer-diagram-wrap"></div>
+          <p id="timer-drill-desc" class="timer-drill-desc"></p>
+          <ul id="timer-drill-cues" class="cues-list"></ul>
+        </details>
+
+        <!-- Vista previa del próximo bloque -->
+        <div id="timer-next-preview" class="timer-next-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts modulares -->
+  <script defer src="data/ejercicios-fallback.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/pitch-svg.js"></script>
+  <script defer src="js/pitch-animator.js"></script>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/builder.js"></script>
+  <script defer src="js/timer.js"></script>
+  <script defer src="js/custom-drill.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

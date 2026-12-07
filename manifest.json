@@ -1,0 +1,10 @@
+{
+  "name": "Pizarra 5 — Fútbol 5 Infantiles y Futsal",
+  "short_name": "Pizarra 5",
+  "description": "App mobile-first para entrenadores con secciones dedicadas de Fútbol 5 Infantiles Competitivo y Futsal, jugadas preparadas, armador de 60 minutos y cronómetro en cancha.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071320",
+  "theme_color": "#071320",
+  "lang": "es"
+}
