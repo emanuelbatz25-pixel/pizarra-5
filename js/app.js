@@ -35,7 +35,7 @@
   }
 
   function switchTab(tabName) {
-    var isCatalogSection = tabName === "f5-infantiles" || tabName === "futsal" || tabName === "catalog";
+    var isCatalogSection = tabName === "f6-infantiles" || tabName === "f5-infantiles" || tabName === "futsal" || tabName === "catalog";
     var targetViewKey = isCatalogSection ? "catalog" : tabName;
 
     var views = {
@@ -52,10 +52,11 @@
       views[k].classList.toggle("active", isTarget);
     });
 
-    if (tabName === "f5-infantiles" || tabName === "futsal") {
-      global.PizarraCatalog.setSection(tabName, true);
-      global.PizarraBuilder.syncGeneratorSection(tabName);
-      updateNavHighlight(tabName);
+    if (tabName === "f6-infantiles" || tabName === "f5-infantiles" || tabName === "futsal") {
+      var normalized = tabName === "f5-infantiles" ? "f6-infantiles" : tabName;
+      global.PizarraCatalog.setSection(normalized, true);
+      global.PizarraBuilder.syncGeneratorSection(normalized);
+      updateNavHighlight(normalized);
     } else if (tabName === "catalog") {
       updateNavHighlight(global.PizarraCatalog.getSection());
     } else {
@@ -158,21 +159,14 @@
     });
 
     ["modal-detail", "modal-picker", "modal-save-session"].forEach(function (id) {
-      var backdrop = document.getElementById(id);
-      if (!backdrop) return;
-      backdrop.addEventListener("click", function (e) {
-        if (e.target !== backdrop) return;
+      var dialog = document.getElementById(id);
+      if (!dialog) return;
+      dialog.addEventListener("click", function (e) {
+        if (e.target !== dialog) return;
         if (id === "modal-detail") global.PizarraCatalog.closeDetail();
         else if (id === "modal-picker") global.PizarraBuilder.closePicker();
         else if (id === "modal-save-session") global.PizarraBuilder.closeSaveSessionModal();
       });
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      global.PizarraCatalog.closeDetail();
-      global.PizarraBuilder.closePicker();
-      global.PizarraBuilder.closeSaveSessionModal();
     });
   }
 
@@ -223,8 +217,8 @@
           global.PizarraCatalog.refresh();
           global.PizarraBuilder.refresh();
           updateBadges();
-          showToast(wasEdit ? "Ejercicio actualizado" : "Ejercicio guardado en " + (record.seccion === "futsal" ? "Futsal" : "F5 Infantiles"));
-          switchTab(record.seccion || "f5-infantiles");
+          showToast(wasEdit ? "Ejercicio actualizado" : "Ejercicio guardado en " + (record.seccion === "futsal" ? "Futsal" : "F6 Infantiles"));
+          switchTab(record.seccion || "f6-infantiles");
         },
         onCancel: function () {
           switchTab("favorites");
@@ -232,6 +226,41 @@
       });
 
       updateBadges();
+      setupPWA();
+    });
+  }
+
+  function setupPWA() {
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+
+    var installBtn = document.getElementById("btn-install-pwa");
+    var deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.hidden = false;
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") {
+            showToast("Pizarra 5 instalada en tu Android");
+          }
+          deferredPrompt = null;
+          installBtn.hidden = true;
+        });
+      });
+    }
+
+    window.addEventListener("appinstalled", function () {
+      if (installBtn) installBtn.hidden = true;
+      deferredPrompt = null;
     });
   }
 

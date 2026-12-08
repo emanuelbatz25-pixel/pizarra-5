@@ -1,10 +1,27 @@
 {
-  "name": "Pizarra 5 — Fútbol 5 Infantiles y Futsal",
+  "id": "./",
+  "name": "Pizarra 5 — Cuaderno F6 (7–8 jug. · 2-1-2) y Futsal",
   "short_name": "Pizarra 5",
-  "description": "App mobile-first para entrenadores con secciones dedicadas de Fútbol 5 Infantiles Competitivo y Futsal, jugadas preparadas, armador de 60 minutos y cronómetro en cancha.",
+  "description": "Cuaderno técnico offline para entrenadores: Fútbol 6 Infantiles (plantel 7–8 jug., sin pelota FIFA 11+ Kids, técnica 1–3, torneo 2-1-2) y Futsal Completo.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#071320",
-  "theme_color": "#071320",
-  "lang": "es"
+  "orientation": "portrait-primary",
+  "background_color": "#13212C",
+  "theme_color": "#13212C",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

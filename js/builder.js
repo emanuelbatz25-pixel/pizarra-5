@@ -7,27 +7,27 @@
   var BLOCK_DEFS = [
     {
       index: 0,
-      nombre: "Entrada en calor",
+      nombre: "Entrada en calor (Sin pelota)",
       targetMin: 10,
       objetivosSugeridos: ["Entrada en calor"]
     },
     {
       index: 1,
-      nombre: "Bloque Principal 1",
-      targetMin: 20,
-      objetivosSugeridos: ["Juego por el piso y Movimientos", "Pase y control", "Conducción", "Definición", "Transiciones/Táctica", "Jugadas preparadas"]
+      nombre: "Técnica (1–3 jugadores)",
+      targetMin: 15,
+      objetivosSugeridos: ["Pase y control", "Conducción"]
     },
     {
       index: 2,
-      nombre: "Bloque Principal 2",
-      targetMin: 20,
-      objetivosSugeridos: ["Juego por el piso y Movimientos", "Jugadas preparadas", "Definición", "Transiciones/Táctica", "Pase y control", "Conducción"]
+      nombre: "Definición / Movimientos",
+      targetMin: 15,
+      objetivosSugeridos: ["Definición", "Juego por el piso y Movimientos", "Jugadas preparadas"]
     },
     {
       index: 3,
-      nombre: "Cierre",
-      targetMin: 10,
-      objetivosSugeridos: ["Juegos lúdicos", "Definición"]
+      nombre: "Cancha y Partido (7–8 jug.)",
+      targetMin: 20,
+      objetivosSugeridos: ["Transiciones/Táctica", "Juegos lúdicos", "Juego por el piso y Movimientos"]
     }
   ];
 
@@ -67,7 +67,7 @@
   function resolveSection(drill) {
     return global.PizarraCatalog && global.PizarraCatalog.resolveSection
       ? global.PizarraCatalog.resolveSection(drill)
-      : (drill.seccion || "f5-infantiles");
+      : (drill.seccion === "futsal" ? "futsal" : "f6-infantiles");
   }
 
   function findDrill(id) {
@@ -181,42 +181,48 @@
       if (catEl) catEl.value = "";
     }
 
-    var seccion = forcedSection || (secEl ? secEl.value : "f5-infantiles");
+    var seccion = forcedSection || (secEl ? secEl.value : "f6-infantiles");
     var opts = {
       seccion: seccion,
       categoria: catEl ? catEl.value : "",
-      jugadores: jugEl ? parseInt(jugEl.value, 10) || 10 : 10,
-      enfoque: enfEl ? enfEl.value : "equilibrado"
+      jugadores: jugEl ? parseInt(jugEl.value, 10) || 8 : 8,
+      enfoque: enfEl ? enfEl.value : "semanal"
     };
 
     var focusMap = {
-      torneo: [
-        ["Juego por el piso y Movimientos", "Transiciones/Táctica"],
-        ["Jugadas preparadas"]
+      semanal: [
+        ["Pase y control", "Conducción"],
+        ["Definición", "Juego por el piso y Movimientos"],
+        ["Transiciones/Táctica", "Juegos lúdicos"]
       ],
-      equilibrado: [
-        ["Juego por el piso y Movimientos", "Pase y control", "Conducción"],
-        ["Jugadas preparadas", "Definición", "Transiciones/Táctica"]
+      torneo: [
+        ["Juego por el piso y Movimientos"],
+        ["Jugadas preparadas"],
+        ["Transiciones/Táctica", "Juegos lúdicos"]
       ],
       movimientos: [
+        ["Pase y control", "Juego por el piso y Movimientos"],
         ["Juego por el piso y Movimientos"],
-        ["Juego por el piso y Movimientos", "Pase y control"]
+        ["Juegos lúdicos", "Transiciones/Táctica"]
       ],
       jugadas: [
+        ["Pase y control", "Definición"],
         ["Jugadas preparadas"],
-        ["Jugadas preparadas"]
+        ["Jugadas preparadas", "Juegos lúdicos"]
       ],
       tecnica: [
         ["Pase y control"],
-        ["Conducción", "Definición"]
+        ["Conducción", "Definición"],
+        ["Juegos lúdicos", "Transiciones/Táctica"]
       ],
       tactica: [
+        ["Conducción", "Pase y control"],
         ["Transiciones/Táctica"],
-        ["Juego por el piso y Movimientos", "Jugadas preparadas", "Transiciones/Táctica"]
+        ["Juegos lúdicos", "Juego por el piso y Movimientos"]
       ]
     };
 
-    var mainTargets = focusMap[opts.enfoque] || focusMap.torneo;
+    var mainTargets = focusMap[opts.enfoque] || focusMap.semanal;
     var usedIds = [];
 
     var b0 = pickRandom(filterCandidates(all, opts, ["Entrada en calor"], usedIds));
@@ -228,11 +234,11 @@
     var b2 = pickRandom(filterCandidates(all, opts, mainTargets[1], usedIds));
     if (b2) usedIds.push(b2.id);
 
-    var b3 = pickRandom(filterCandidates(all, opts, ["Juegos lúdicos"], usedIds));
+    var b3 = pickRandom(filterCandidates(all, opts, mainTargets[2] || ["Juegos lúdicos", "Transiciones/Táctica"], usedIds));
     if (b3) usedIds.push(b3.id);
 
     var picks = [b0, b1, b2, b3];
-    var durations = [10, 20, 20, 10]; // Exactamente 60 minutos
+    var durations = [10, 15, 15, 20]; // Exactamente 60 minutos: Sin pelota -> Técnica 1-3 -> Definición -> Partido 7-8
 
     for (var i = 0; i < 4; i++) {
       blocks[i] = {
@@ -243,8 +249,8 @@
 
     persistDraft();
     renderBuilder();
-    var secLabel = seccion === "f5-infantiles" ? "F5 Infantiles" : "Futsal";
-    callbacks.onToast("Sesión de 60 min generada para " + secLabel);
+    var secLabel = seccion === "f6-infantiles" ? "F6 Infantiles (7–8 jug.)" : "Futsal";
+    callbacks.onToast("Sesión real de 60 min generada para " + secLabel);
   }
 
   function shuffleSingleBlock(blockIdx) {
@@ -254,9 +260,9 @@
     var jugEl = document.getElementById("gen-jugadores");
 
     var opts = {
-      seccion: secEl ? secEl.value : "f5-infantiles",
+      seccion: secEl ? secEl.value : "f6-infantiles",
       categoria: catEl ? catEl.value : "",
-      jugadores: jugEl ? parseInt(jugEl.value, 10) || 10 : 10
+      jugadores: jugEl ? parseInt(jugEl.value, 10) || 12 : 12
     };
 
     var usedIds = blocks.map(function (b) { return b.drillId; }).filter(Boolean);
@@ -316,7 +322,7 @@
         var isSetPiece = drill.objetivo === "Jugadas preparadas";
         var isMovement = drill.objetivo === "Juego por el piso y Movimientos";
         var badgeClass = isSetPiece ? "badge-amber" : (isMovement ? "badge-green" : "badge-accent");
-        var secTag = resolveSection(drill) === "f5-infantiles" ? "F5 Infantiles" : "Futsal";
+        var secTag = resolveSection(drill) === "f6-infantiles" ? "F6 Infantiles" : "Futsal";
 
         contentHtml =
           '<div class="block-drill-box">' +
@@ -374,15 +380,21 @@
 
     renderPickerList();
     if (modal) {
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
+      if (typeof modal.showModal === "function") {
+        if (!modal.open) modal.showModal();
+      } else {
+        modal.setAttribute("open", "");
+      }
     }
   }
 
   function closePicker() {
     var modal = document.getElementById("modal-picker");
-    if (modal) modal.hidden = true;
-    document.body.style.overflow = "";
+    if (modal && modal.open && typeof modal.close === "function") {
+      modal.close();
+    } else if (modal) {
+      modal.removeAttribute("open");
+    }
   }
 
   function renderPickerList() {
@@ -396,7 +408,7 @@
     var q = norm(searchEl ? searchEl.value.trim() : "");
     var showAll = showAllEl ? showAllEl.checked : false;
     var bothSections = bothSecEl ? bothSecEl.checked : false;
-    var activeSec = secEl ? secEl.value : "f5-infantiles";
+    var activeSec = secEl ? secEl.value : "f6-infantiles";
     var suggestedObjs = BLOCK_DEFS[pickerBlockIndex].objetivosSugeridos;
 
     var items = callbacks.getAllDrills().filter(function (d) {
@@ -412,7 +424,7 @@
     }
 
     listEl.innerHTML = items.map(function (d) {
-      var secTag = resolveSection(d) === "f5-infantiles" ? "F5 Inf." : "Futsal";
+      var secTag = resolveSection(d) === "f6-infantiles" ? "F6 Inf." : "Futsal";
       return (
         '<button type="button" class="picker-item" data-pick-id="' + esc(d.id) + '">' +
           "<div>" +
@@ -435,7 +447,7 @@
     var nameInput = document.getElementById("session-name-input");
     var notesInput = document.getElementById("session-notes-input");
     var secEl = document.getElementById("gen-seccion");
-    var secPrefix = (secEl && secEl.value === "futsal") ? "Futsal" : "F5 Infantiles";
+    var secPrefix = (secEl && secEl.value === "futsal") ? "Futsal" : "F6 Infantiles";
 
     if (nameInput) {
       var fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "short" });
@@ -444,16 +456,22 @@
     if (notesInput) notesInput.value = "";
 
     if (modal) {
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
+      if (typeof modal.showModal === "function") {
+        if (!modal.open) modal.showModal();
+      } else {
+        modal.setAttribute("open", "");
+      }
       if (nameInput) nameInput.focus();
     }
   }
 
   function closeSaveSessionModal() {
     var modal = document.getElementById("modal-save-session");
-    if (modal) modal.hidden = true;
-    document.body.style.overflow = "";
+    if (modal && modal.open && typeof modal.close === "function") {
+      modal.close();
+    } else if (modal) {
+      modal.removeAttribute("open");
+    }
   }
 
   function renderFavorites() {
@@ -529,7 +547,7 @@
         customListEl.innerHTML = "";
       } else {
         customListEl.innerHTML = customDrills.map(function (d) {
-          var secTag = resolveSection(d) === "f5-infantiles" ? "F5 Infantiles" : "Futsal";
+          var secTag = resolveSection(d) === "f6-infantiles" ? "F6 Infantiles" : "Futsal";
           return (
             '<div class="custom-drill-row">' +
               "<div>" +
@@ -578,7 +596,7 @@
 
   function syncGeneratorSection(seccion) {
     var secEl = document.getElementById("gen-seccion");
-    if (secEl && (seccion === "f5-infantiles" || seccion === "futsal")) {
+    if (secEl && (seccion === "f6-infantiles" || seccion === "futsal")) {
       secEl.value = seccion;
     }
   }

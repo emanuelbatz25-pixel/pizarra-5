@@ -59,18 +59,22 @@
     return { players: players, ball: firstBall };
   }
 
-  function findNearestPlayer(players, x, y, preferredTeam) {
+  function findNearestPlayer(players, x, y, preferredTeams) {
     var best = null;
     var bestDist = Infinity;
-    players.forEach(function (p) {
+    var pool = players;
+    if (Array.isArray(preferredTeams) && preferredTeams.length > 0) {
+      var filtered = players.filter(function (p) { return preferredTeams.indexOf(p.equipo) >= 0; });
+      if (filtered.length > 0) pool = filtered;
+    }
+    pool.forEach(function (p) {
       var dist = Math.hypot(p.x - x, p.y - y);
-      var penalty = (preferredTeam && p.equipo !== preferredTeam) ? 18 : 0;
-      if (dist + penalty < bestDist) {
-        bestDist = dist + penalty;
+      if (dist < bestDist) {
+        bestDist = dist;
         best = p;
       }
     });
-    return bestDist < 26 ? best : null;
+    return bestDist < 28 ? best : null;
   }
 
   /**
@@ -146,7 +150,7 @@
       var isShot = arrow.tipo === "remate";
 
       if (arrow.tipo === "movimiento") {
-        var runner = findNearestPlayer(to.players, arrow.x1, arrow.y1);
+        var runner = findNearestPlayer(to.players, arrow.x1, arrow.y1, ["A", "comodin"]);
         if (runner) {
           runner.perfil = calcAngleDeg(arrow.x1, arrow.y1, arrow.x2, arrow.y2);
           runner.x = arrow.x2;
@@ -156,7 +160,7 @@
           titulo = (idx + 1) + ". Desplazamiento sin pelota al espacio libre";
         }
       } else if (arrow.tipo === "conduccion") {
-        var dribbler = findNearestPlayer(to.players, arrow.x1, arrow.y1);
+        var dribbler = findNearestPlayer(to.players, arrow.x1, arrow.y1, ["A", "comodin"]);
         if (dribbler) {
           dribbler.perfil = calcAngleDeg(arrow.x1, arrow.y1, arrow.x2, arrow.y2);
           dribbler.x = arrow.x2;
@@ -177,12 +181,12 @@
         titulo = (idx + 1) + ". Definición firme y rasante al arco";
         duracionMs = 1150;
       } else {
-        // Pase por el piso
+        // Pase por el piso solo a compañeros (equipo A / comodín)
         if (to.ball) {
           from.ball = { x: arrow.x1, y: arrow.y1 };
           to.ball = { x: arrow.x2, y: arrow.y2 };
         }
-        var receiver = findNearestPlayer(to.players, arrow.x2, arrow.y2);
+        var receiver = findNearestPlayer(to.players, arrow.x2, arrow.y2, ["A", "comodin"]);
         if (receiver) {
           receiver.perfil = calcAngleDeg(arrow.x2, arrow.y2, arrow.x1, arrow.y1);
           titulo = (idx + 1) + ". Pase raso por el piso hacia " + receiver.etiqueta + " (control orientado)";

@@ -7,10 +7,10 @@
   "use strict";
 
   var SECTION_META = {
-    "f5-infantiles": {
-      eyebrow: "Sección 1 · Fútbol 5 Infantiles Competitivo (Torneo 5 vs 5)",
-      title: "Fútbol 5 Infantiles Competitivo",
-      subtitle: "Entrenamiento de elite para pasar por arriba a cualquier rival respetando nuestras reglas: todo por el piso, dominio 5 vs 5, invasión de zona y pelota parada letal.",
+    "f6-infantiles": {
+      eyebrow: "Cuaderno Técnico · Plantel 7–8 Jug. · Torneo 6v6 (2-1-2)",
+      title: "Fútbol 6 Infantiles Competitivo",
+      subtitle: "Progresión real para 7–8 jugadores: activación sin pelota (FIFA 11+ Kids), técnica y definición de 1 a 3 chicos, y partido reducido transfiriendo el 2-1-2.",
       heroClass: "hero-f5",
       categories: ["Infantiles"]
     },
@@ -24,22 +24,21 @@
   };
 
   var OBJETIVOS = [
-    "Juego por el piso y Movimientos",
-    "Jugadas preparadas",
     "Entrada en calor",
     "Pase y control",
     "Conducción",
     "Definición",
+    "Juego por el piso y Movimientos",
     "Transiciones/Táctica",
-    "Juegos lúdicos"
+    "Juegos lúdicos",
+    "Jugadas preparadas"
   ];
 
   var JUGADORES_OPTS = [
     { value: 0, label: "Cualquiera" },
-    { value: 4, label: "≤ 4" },
+    { value: 3, label: "1–3 jug." },
     { value: 6, label: "≤ 6" },
-    { value: 8, label: "≤ 8" },
-    { value: 10, label: "≤ 10" },
+    { value: 8, label: "7–8 jug." },
     { value: 12, label: "≤ 12" }
   ];
 
@@ -56,7 +55,7 @@
   var activeDetailAnimator = null;
 
   var state = {
-    seccion: "f5-infantiles",
+    seccion: "f6-infantiles",
     query: "",
     categoria: "",
     objetivo: "",
@@ -91,14 +90,17 @@
   }
 
   function resolveSection(drill) {
-    if (drill.seccion === "f5-infantiles" || drill.seccion === "futsal") {
-      return drill.seccion;
+    if (drill.seccion === "f6-infantiles" || drill.seccion === "f5-infantiles") {
+      return "f6-infantiles";
     }
-    var mods = drill.modalidades || [];
-    if (mods.indexOf("Futsal") >= 0 && mods.indexOf("Fútbol 5") === -1) {
+    if (drill.seccion === "futsal") {
       return "futsal";
     }
-    return "f5-infantiles";
+    var mods = drill.modalidades || [];
+    if (mods.indexOf("Futsal") >= 0 && mods.indexOf("Fútbol 6") === -1 && mods.indexOf("Fútbol 5") === -1) {
+      return "futsal";
+    }
+    return "f6-infantiles";
   }
 
   function getDrillsForSection(seccion) {
@@ -165,7 +167,7 @@
   }
 
   function renderSectionHeader() {
-    var meta = SECTION_META[state.seccion] || SECTION_META["f5-infantiles"];
+    var meta = SECTION_META[state.seccion] || SECTION_META["f6-infantiles"];
     var hero = document.getElementById("section-hero");
     var eyebrow = document.getElementById("section-hero-eyebrow");
     var heading = document.getElementById("catalog-heading");
@@ -181,10 +183,10 @@
     if (eyebrow) eyebrow.textContent = meta.eyebrow;
     if (heading) heading.textContent = meta.title;
     if (subtitle) subtitle.textContent = meta.subtitle;
-    if (rulesStrip) rulesStrip.hidden = state.seccion !== "f5-infantiles";
+    if (rulesStrip) rulesStrip.hidden = state.seccion !== "f6-infantiles";
     if (autogenBtn) {
-      autogenBtn.textContent = state.seccion === "f5-infantiles"
-        ? "🏆 Clase Torneo 60 min"
+      autogenBtn.textContent = state.seccion === "f6-infantiles"
+        ? "🏆 Clase 7–8 Jug. (60 min)"
         : "⚡ Clase 60 min";
     }
 
@@ -199,7 +201,6 @@
         : "⭐ Jugadas preparadas";
     }
 
-    // Actualizar pills del selector de 2 secciones
     document.querySelectorAll("[data-section-switch]").forEach(function (btn) {
       var sec = btn.getAttribute("data-section-switch");
       var isActive = sec === state.seccion;
@@ -207,9 +208,9 @@
       btn.setAttribute("aria-selected", String(isActive));
     });
 
-    var countF5 = document.getElementById("count-f5-infantiles");
+    var countF6 = document.getElementById("count-f6-infantiles");
     var countFut = document.getElementById("count-futsal");
-    if (countF5) countF5.textContent = String(getDrillsForSection("f5-infantiles").length);
+    if (countF6) countF6.textContent = String(getDrillsForSection("f6-infantiles").length);
     if (countFut) countFut.textContent = String(getDrillsForSection("futsal").length);
   }
 
@@ -237,10 +238,10 @@
     // Subfiltros de Jugadas preparadas (Laterales, Córners, Tiros libres, Saque de arquero)
     var subBar = document.getElementById("setpiece-subfilters");
     if (subBar) {
-      var showSub = state.seccion === "f5-infantiles" && state.objetivo === "Jugadas preparadas";
+      var showSub = state.seccion === "f6-infantiles" && state.objetivo === "Jugadas preparadas";
       subBar.hidden = !showSub;
       if (showSub) {
-        var spDrills = getDrillsForSection("f5-infantiles").filter(function (d) { return d.objetivo === "Jugadas preparadas"; });
+        var spDrills = getDrillsForSection("f6-infantiles").filter(function (d) { return d.objetivo === "Jugadas preparadas"; });
         var subTypes = [
           { key: "", label: "Todas (" + spDrills.length + ")" },
           { key: "Lateral", label: "Laterales (" + spDrills.filter(function (d) { return d.subtipo === "Lateral"; }).length + ")" },
@@ -254,10 +255,9 @@
       }
     }
 
-    // Categoría (en F5 Infantiles se oculta porque todos son Infantiles Competitivo; en Futsal permite filtrar Juveniles/Adultos)
     var catGroup = document.getElementById("filter-group-categoria");
     var catWrap = document.getElementById("filter-categoria");
-    var sectionCats = (SECTION_META[state.seccion] || SECTION_META["f5-infantiles"]).categories;
+    var sectionCats = (SECTION_META[state.seccion] || SECTION_META["f6-infantiles"]).categories;
 
     if (catGroup) {
       catGroup.hidden = sectionCats.length <= 1;
@@ -310,7 +310,7 @@
     var grid = document.getElementById("drills-grid");
     var empty = document.getElementById("catalog-empty");
     var resultsCount = document.getElementById("results-count");
-    var secLabel = state.seccion === "f5-infantiles" ? "en F5 Infantiles" : "en Futsal";
+    var secLabel = state.seccion === "f6-infantiles" ? "en F6 Infantiles (2-1-2)" : "en Futsal";
 
     if (resultsCount) {
       resultsCount.textContent = "Mostrando " + filtered.length + " de " + sectionAll.length + " ejercicios " + secLabel;
@@ -326,17 +326,23 @@
 
     if (empty) empty.hidden = true;
 
-    grid.innerHTML = filtered.map(function (drill) {
+    grid.innerHTML = filtered.map(function (drill, idx) {
       var isSetPiece = drill.objetivo === "Jugadas preparadas";
       var isMovement = drill.objetivo === "Juego por el piso y Movimientos";
+      var isNoBall = drill.diagrama && Array.isArray(drill.diagrama.pelotas) && drill.diagrama.pelotas.length === 0;
+      var dorsalNum = String(idx + 1).padStart(2, "0");
       var objBadgeClass = isSetPiece ? "badge-amber" : (isMovement ? "badge-green" : "badge-accent");
       var objText = isSetPiece ? ("⭐ " + (drill.subtipo || drill.objetivo)) : (isMovement ? "🏃 " + drill.objetivo : drill.objetivo);
-      var cardExtraClass = isSetPiece ? " card-setpiece" : (isMovement ? " card-movement" : "");
-      var secBadge = resolveSection(drill) === "f5-infantiles"
-        ? '<span class="badge badge-white">F5 Infantiles</span>'
-        : '<span class="badge badge-sky">Futsal 40×20</span>';
+      var cardExtraClass = isSetPiece ? " card-setpiece" : (isMovement ? " card-movement" : (isNoBall ? " card-noball" : ""));
+      var formatBadge = drill.formato
+        ? '<span class="badge badge-format">' + esc(drill.formato) + "</span>"
+        : "";
+      var noBallBadge = isNoBall
+        ? '<span class="badge badge-noball">SIN PELOTA</span>'
+        : "";
 
       var propioHtml = drill.propio ? '<span class="badge badge-green">Propio</span>' : "";
+      var cardSummary = drill.propositoPartido || drill.descripcion;
       var matsHtml = (drill.materiales || []).map(function (mat) {
         return '<span class="material-tag">' + esc(mat) + "</span>";
       }).join("");
@@ -347,30 +353,34 @@
         ariaLabel: "Diagrama de " + drill.titulo
       });
 
-      var animBadgeText = (drill.animacion && drill.animacion.pasos) ? "▶ Paso a paso" : "▶ Animado";
+      var animBadgeText = (drill.animacion && drill.animacion.pasos) ? "▶ 4 PASOS" : "▶ ANIMADO";
 
       return (
         '<article class="drill-card' + cardExtraClass + '" data-drill-id="' + esc(drill.id) + '">' +
+          '<div class="card-editorial-rail">' +
+            '<span class="card-dorsal" aria-hidden="true">' + dorsalNum + "</span>" +
+            '<div class="card-rail-tags">' +
+              noBallBadge +
+              formatBadge +
+              '<span class="badge ' + objBadgeClass + '">' + esc(objText) + "</span>" +
+              propioHtml +
+            "</div>" +
+          "</div>" +
           '<div class="drill-card-diagram" data-action="open-detail" data-id="' + esc(drill.id) + '">' +
             '<span class="card-anim-pill">' + animBadgeText + "</span>" +
             diagramSvg +
           "</div>" +
           '<div class="drill-card-body">' +
-            '<div class="drill-card-badges-top">' +
-              '<span class="badge ' + objBadgeClass + '">' + esc(objText) + "</span>" +
-              secBadge +
-              propioHtml +
-            "</div>" +
             '<h3 class="drill-card-title" data-action="open-detail" data-id="' + esc(drill.id) + '">' + esc(drill.titulo) + "</h3>" +
-            '<p class="drill-card-desc">' + esc(drill.descripcion) + "</p>" +
+            '<p class="drill-card-desc">' + esc(cardSummary) + "</p>" +
             '<div class="drill-meta-row">' +
               '<span class="drill-meta-item">⏱ <strong>' + drill.duracionMin + ' min</strong></span>' +
               '<span class="drill-meta-item">👥 <strong>' + drill.jugadoresMin + "–" + drill.jugadoresMax + "</strong> jug.</span>" +
-              '<span class="drill-meta-item">🎯 ' + esc((drill.categorias || []).join(", ")) + "</span>" +
+              '<span class="drill-meta-item">📐 ' + esc(drill.espacio || "Cancha adaptada") + "</span>" +
             "</div>" +
             '<div class="drill-materials-row">' + matsHtml + "</div>" +
             '<div class="drill-card-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-action="open-detail" data-id="' + esc(drill.id) + '">▶ Ver animación</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-action="open-detail" data-id="' + esc(drill.id) + '">▶ Pizarra animada</button>' +
               '<button type="button" class="btn btn-primary btn-sm" data-action="quick-add" data-id="' + esc(drill.id) + '">+ Sesión</button>' +
             "</div>" +
           "</div>" +
@@ -387,22 +397,31 @@
     var modal = document.getElementById("modal-detail");
     var titleEl = document.getElementById("detail-title");
     var objBadge = document.getElementById("detail-objective-badge");
+    var fmtBadge = document.getElementById("detail-format-badge");
     var bodyEl = document.getElementById("detail-body");
     var footerEl = document.getElementById("detail-footer");
 
     if (!modal || !bodyEl || !footerEl) return;
 
-    var secName = resolveSection(drill) === "f5-infantiles" ? "F5 Infantiles" : "Futsal";
+    var secName = resolveSection(drill) === "f6-infantiles" ? "F6 Infantiles" : "Futsal";
     titleEl.textContent = drill.titulo;
-    objBadge.textContent = drill.objetivo + " · " + secName + (drill.propio ? " · Propio" : "");
+    objBadge.textContent = (drill.subtipo || drill.objetivo) + " · " + secName + (drill.propio ? " · Propio" : "");
     objBadge.className = drill.objetivo === "Jugadas preparadas"
       ? "badge badge-amber"
       : (drill.objetivo === "Juego por el piso y Movimientos" ? "badge badge-green" : "badge badge-accent");
+    if (fmtBadge) {
+      fmtBadge.textContent = drill.formato || (secName === "F6 Infantiles" ? "6 vs 6" : "Futsal");
+      fmtBadge.hidden = !fmtBadge.textContent;
+    }
 
     if (activeDetailAnimator) {
       activeDetailAnimator.destroy();
       activeDetailAnimator = null;
     }
+
+    var purposeHtml = drill.propositoPartido
+      ? '<div class="purpose-callout"><strong>🎯 ¿Para qué sirve en el partido?</strong><p>' + esc(drill.propositoPartido) + "</p></div>"
+      : "";
 
     var cuesHtml = (drill.claves && drill.claves.length)
       ? '<div class="detail-section"><h4>Claves del entrenador</h4><ul class="cues-list">' +
@@ -416,6 +435,7 @@
 
     bodyEl.innerHTML =
       '<div id="detail-diagram-stage" class="detail-diagram-wrap"></div>' +
+      purposeHtml +
       '<div class="detail-stats">' +
         '<div class="detail-stat-box"><span>Duración</span><strong>' + drill.duracionMin + " min</strong></div>" +
         '<div class="detail-stat-box"><span>Jugadores</span><strong>' + drill.jugadoresMin + " a " + drill.jugadoresMax + "</strong></div>" +
@@ -471,8 +491,11 @@
         '<button type="button" class="btn btn-primary" id="detail-btn-add" data-id="' + esc(drill.id) + '">+ Agregar</button>' +
       "</div>";
 
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
+    if (typeof modal.showModal === "function") {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+    }
 
     var stageEl = document.getElementById("detail-diagram-stage");
     if (stageEl && global.PizarraAnimator) {
@@ -508,25 +531,33 @@
     }
   }
 
-  function closeDetail() {
+  function cleanupDetailAnimator() {
     if (activeDetailAnimator) {
       activeDetailAnimator.destroy();
       activeDetailAnimator = null;
     }
+  }
+
+  function closeDetail() {
+    cleanupDetailAnimator();
     var modal = document.getElementById("modal-detail");
-    if (modal) modal.hidden = true;
-    document.body.style.overflow = "";
+    if (modal && modal.open && typeof modal.close === "function") {
+      modal.close();
+    } else if (modal) {
+      modal.removeAttribute("open");
+    }
   }
 
   function setSection(seccion, silent) {
-    if (seccion !== "f5-infantiles" && seccion !== "futsal") return;
-    state.seccion = seccion;
+    var target = seccion === "f5-infantiles" ? "f6-infantiles" : seccion;
+    if (target !== "f6-infantiles" && target !== "futsal") return;
+    state.seccion = target;
     state.categoria = "";
     state.subtipo = "";
     renderSectionHeader();
     renderFilterChips();
     renderGrid();
-    if (!silent) callbacks.onSectionChanged(seccion);
+    if (!silent) callbacks.onSectionChanged(target);
   }
 
   function getSection() {
@@ -715,6 +746,12 @@
           callbacks.onQuickAddToSession(id);
         }
       });
+    }
+
+    // Limpiar animación si el usuario cierra <dialog> con Escape
+    var detailDialog = document.getElementById("modal-detail");
+    if (detailDialog) {
+      detailDialog.addEventListener("close", cleanupDetailAnimator);
     }
   }
 

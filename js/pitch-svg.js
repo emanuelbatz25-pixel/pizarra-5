@@ -358,7 +358,7 @@
       }
 
       var label = esc(j.etiqueta || "");
-      var fontSize = label.length > 2 ? "7.2" : "8.5";
+      var fontSize = label.length > 2 ? "6.6" : "8.5";
       var hasPerfil = typeof j.perfil === "number";
       var perfilTransform = hasPerfil ? "rotate(" + j.perfil + ")" : "rotate(0)";
       var perfilOpacity = hasPerfil ? "0.95" : "0";
@@ -407,15 +407,18 @@
       return svg;
     }
 
+    var isNoBall = Array.isArray(d.pelotas) && d.pelotas.length === 0;
     var legend =
       '<div class="pitch-legend" aria-label="Referencias del diagrama">' +
       '<span class="legend-item"><span class="legend-dot" style="background:#38bdf8;border:1.5px solid #fff"></span>Equipo A</span>' +
-      '<span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Rival</span>' +
-      '<span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span>Arquero</span>' +
+      (isNoBall ? "" : '<span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Rival</span>') +
+      (isNoBall ? "" : '<span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span>Arquero</span>') +
       '<span class="legend-item"><span class="legend-cone"></span>Conos</span>' +
-      '<span class="legend-item"><span class="legend-perfil"></span>Perfilamiento</span>' +
-      (d.zonaGol ? '<span class="legend-item"><span class="legend-zone-gol"></span>Zona de gol</span>' : "") +
-      '<span class="legend-item"><span class="legend-line legend-line-pass"></span>Pase al piso</span>' +
+      '<span class="legend-item"><span class="legend-perfil"></span>Orientación</span>' +
+      (d.zonaGol && !isNoBall ? '<span class="legend-item"><span class="legend-zone-gol"></span>Zona de gol</span>' : "") +
+      (isNoBall
+        ? '<span class="legend-item"><span class="legend-line" style="background:#fde047"></span>Desplazamiento sin pelota</span>'
+        : '<span class="legend-item"><span class="legend-line legend-line-pass"></span>Pase al piso</span>') +
       "</div>";
 
     return svg + legend;

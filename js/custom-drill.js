@@ -49,7 +49,7 @@
   }
 
   function syncCategoriesForSection(sec) {
-    if (sec === "f5-infantiles") {
+    if (sec === "f6-infantiles" || sec === "f5-infantiles") {
       setCheckedValues("categoria", ["Infantiles"]);
     } else {
       setCheckedValues("categoria", ["Juveniles", "Adultos"]);
@@ -68,8 +68,8 @@
     var errorEl = document.getElementById("form-error");
 
     if (editId) editId.value = "";
-    if (secEl && defaultSection) secEl.value = defaultSection;
-    var activeSec = secEl ? secEl.value : "f5-infantiles";
+    if (secEl && defaultSection) secEl.value = defaultSection === "f5-infantiles" ? "f6-infantiles" : defaultSection;
+    var activeSec = secEl ? secEl.value : "f6-infantiles";
 
     if (heading) heading.textContent = "Crear ejercicio propio";
     if (submitBtn) submitBtn.textContent = "Guardar en mi pizarra";
@@ -84,7 +84,7 @@
   function loadForEdit(drill) {
     if (!drill) return;
 
-    var sec = drill.seccion || "f5-infantiles";
+    var sec = drill.seccion === "futsal" ? "futsal" : "f6-infantiles";
     document.getElementById("drill-edit-id").value = drill.id;
     document.getElementById("drill-titulo").value = drill.titulo || "";
     document.getElementById("drill-seccion").value = sec;
@@ -102,7 +102,7 @@
       presetEl.value = drill.diagramaPreset;
     }
 
-    setCheckedValues("categoria", drill.categorias || (sec === "f5-infantiles" ? ["Infantiles"] : ["Juveniles", "Adultos"]));
+    setCheckedValues("categoria", drill.categorias || (sec === "f6-infantiles" ? ["Infantiles"] : ["Juveniles", "Adultos"]));
     setCheckedValues("material", drill.materiales || []);
 
     document.getElementById("create-heading").textContent = "Editar ejercicio propio";
@@ -150,7 +150,7 @@
 
         var editId = (document.getElementById("drill-edit-id").value || "").trim();
         var titulo = (document.getElementById("drill-titulo").value || "").trim();
-        var seccion = document.getElementById("drill-seccion").value || "f5-infantiles";
+        var seccion = document.getElementById("drill-seccion").value || "f6-infantiles";
         var objetivo = document.getElementById("drill-objetivo").value;
         var duracionMin = parseInt(document.getElementById("drill-duracion").value, 10);
         var jugMin = parseInt(document.getElementById("drill-jug-min").value, 10);
@@ -181,8 +181,9 @@
         var drillRecord = {
           id: editId || ("propio-" + Date.now()),
           seccion: seccion,
+          formato: seccion === "f6-infantiles" ? "6 vs 6" : "Futsal",
           titulo: titulo,
-          modalidades: seccion === "f5-infantiles" ? ["Fútbol 5"] : ["Futsal"],
+          modalidades: seccion === "f6-infantiles" ? ["Fútbol 6"] : ["Futsal"],
           categorias: categorias,
           objetivo: objetivo,
           duracionMin: duracionMin,

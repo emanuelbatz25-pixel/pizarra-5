@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#071320" />
-  <meta name="description" content="Pizarra 5: aplicación web mobile-first con secciones dedicadas de Fútbol 5 Infantiles Competitivo y Futsal." />
-  <title>Pizarra 5 — F5 Infantiles &amp; Futsal</title>
+  <meta name="theme-color" content="#13212C" />
+  <meta name="description" content="Pizarra 5: cuaderno técnico de entrenamiento para Fútbol 6 Infantiles (plantel 7-8 jug., torneo 2-1-2) y Futsal Completo." />
+  <title>Pizarra 5 — Cuaderno F6 (7–8 jug. · 2-1-2) &amp; Futsal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,500&family=JetBrains+Mono:wght@500;700&display=swap" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -40,14 +45,14 @@
           </div>
           <div class="brand-text">
             <h1>Pizarra <span>5</span></h1>
-            <p class="brand-sub">F5 Infantiles &amp; Futsal</p>
+            <p class="brand-sub">Cuaderno F6 (7–8 jug.) &amp; Futsal</p>
           </div>
         </div>
 
         <!-- Navegación escritorio -->
         <nav class="desktop-nav" aria-label="Navegación principal">
-          <button class="nav-btn active" data-tab="f5-infantiles" type="button">
-            ⚽ F5 Infantiles
+          <button class="nav-btn active" data-tab="f6-infantiles" type="button">
+            ⚽ F6 Infantiles
           </button>
           <button class="nav-btn" data-tab="futsal" type="button">
             🏟️ Futsal
@@ -63,14 +68,19 @@
           <button class="nav-btn nav-btn-accent" data-tab="create" type="button">+ Nuevo</button>
         </nav>
 
-        <!-- Acceso directo al cronómetro desde la cabecera -->
-        <button id="btn-open-timer-header" class="btn-icon-pill" type="button" title="Abrir cronómetro de la sesión actual">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="13" r="8" />
-            <path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round" />
-          </svg>
-          <span>Cancha</span>
-        </button>
+        <!-- Acciones rápidas cabecera: Instalar en Android (PWA) + Cronómetro -->
+        <div class="topbar-actions" style="display:flex;align-items:center;gap:8px">
+          <button id="btn-install-pwa" class="btn-icon-pill" type="button" hidden title="Instalar Pizarra 5 en tu celular">
+            <span>📲 Instalar</span>
+          </button>
+          <button id="btn-open-timer-header" class="btn-icon-pill" type="button" title="Abrir cronómetro de la sesión actual">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round" />
+            </svg>
+            <span>Cancha</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -81,19 +91,19 @@
         <!-- Selector visual de las 2 secciones principales -->
         <div class="section-switcher" role="tablist" aria-label="Elegir sección de entrenamiento">
           <button
-            id="switch-f5-infantiles"
+            id="switch-f6-infantiles"
             class="section-pill active"
-            data-section-switch="f5-infantiles"
+            data-section-switch="f6-infantiles"
             type="button"
             role="tab"
             aria-selected="true"
           >
             <div class="section-pill-top">
               <span class="section-pill-tag tag-celeste">Sección 1</span>
-              <span class="section-pill-count" id="count-f5-infantiles">16</span>
+              <span class="section-pill-count" id="count-f6-infantiles">55</span>
             </div>
-            <strong>Fútbol 5 Infantiles</strong>
-            <small>Competitivo · Jugadas preparadas y técnica</small>
+            <strong>Fútbol 6 Infantiles</strong>
+            <small>Entreno 7–8 jug. · Sin pelota, técnica 1–3 y torneo 2-1-2</small>
           </button>
 
           <button
@@ -106,7 +116,7 @@
           >
             <div class="section-pill-top">
               <span class="section-pill-tag tag-royal">Sección 2</span>
-              <span class="section-pill-count" id="count-futsal">18</span>
+              <span class="section-pill-count" id="count-futsal">14</span>
             </div>
             <strong>Futsal Completo</strong>
             <small>Táctica 40×20 · Suela, transiciones y pelota parada</small>
@@ -116,13 +126,14 @@
         <!-- Banner dinámico de la sección activa -->
         <div id="section-hero" class="section-hero hero-f5">
           <div class="section-hero-text">
-            <span id="section-hero-eyebrow" class="eyebrow">Fútbol 5 · Infantiles Competitivo</span>
-            <h2 id="catalog-heading">Fútbol 5 Infantiles Competitivo</h2>
+            <span id="section-hero-eyebrow" class="eyebrow">Cuaderno Técnico · Plantel 7–8 Jug. · Torneo 6v6 (2-1-2)</span>
+            <h2 id="catalog-heading">Fútbol 6 Infantiles Competitivo</h2>
             <p id="section-hero-subtitle" class="section-subtitle">
-              Ejercicios pensados para dominar el torneo de 5 jugadores: juego por el piso, presión alta y jugadas preparadas letales.
+              Progresión real para 7–8 jugadores: activación sin pelota (FIFA 11+ Kids), técnica y definición de 1 a 3 chicos, y partido reducido transfiriendo el 2-1-2.
             </p>
-            <div id="tournament-rules-strip" class="tournament-rules-strip" aria-label="Reglas oficiales del torneo F5 Infantiles">
-              <span class="rule-pill">⚽ 5 jugadores (AR + 4)</span>
+            <div id="tournament-rules-strip" class="tournament-rules-strip" aria-label="Reglas oficiales del torneo F6 Infantiles">
+              <span class="rule-pill">👥 Entreno real: 7–8 jug.</span>
+              <span class="rule-pill">⚽ Torneo: 6v6 (2-1-2)</span>
               <span class="rule-pill rule-pill-gold">🎯 Gol solo adentro de la zona</span>
               <span class="rule-pill">⚡ Tiro libre: tocando y definiendo en zona</span>
             </div>
@@ -130,7 +141,7 @@
           <div class="section-hero-actions">
             <button id="btn-hero-setpieces" class="btn btn-gold btn-sm" type="button">⭐ Jugadas preparadas</button>
             <button id="btn-hero-movement" class="btn btn-emerald btn-sm" type="button">🏃 Juego por el piso</button>
-            <button id="btn-hero-autogen" class="btn btn-primary btn-sm" type="button">🏆 Clase Torneo 60 min</button>
+            <button id="btn-hero-autogen" class="btn btn-primary btn-sm" type="button">🏆 Clase 7–8 Jug. (60 min)</button>
           </div>
         </div>
 
@@ -214,7 +225,7 @@
         <div class="section-header">
           <div>
             <h2 id="builder-heading">Armar entrenamiento</h2>
-            <p class="section-subtitle">Armá tu sesión bloque por bloque o generá una clase de 60 minutos para F5 Infantiles o Futsal.</p>
+            <p class="section-subtitle">Armá tu sesión bloque por bloque o generá una clase de 60 minutos para F6 Infantiles (2-1-2) o Futsal.</p>
           </div>
         </div>
 
@@ -237,7 +248,7 @@
             <div class="field-compact">
               <label for="gen-seccion">Sección</label>
               <select id="gen-seccion">
-                <option value="f5-infantiles">F5 Infantiles Competitivo</option>
+                <option value="f6-infantiles">F6 Infantiles (2-1-2)</option>
                 <option value="futsal">Futsal Completo</option>
               </select>
             </div>
@@ -253,21 +264,22 @@
             <div class="field-compact">
               <label for="gen-jugadores">Jugadores</label>
               <select id="gen-jugadores">
-                <option value="12">Hasta 12</option>
-                <option value="10" selected>Hasta 10</option>
-                <option value="8">Hasta 8</option>
+                <option value="8" selected>7–8 jug. (Plantel real)</option>
                 <option value="6">Hasta 6</option>
+                <option value="10">Hasta 10</option>
+                <option value="12">Hasta 12</option>
+                <option value="14">Hasta 14</option>
               </select>
             </div>
             <div class="field-compact">
               <label for="gen-enfoque">Enfoque principal</label>
               <select id="gen-enfoque">
-                <option value="torneo">🏆 Plan Torneo 5v5 (Zona + Pelota Parada)</option>
+                <option value="semanal" selected>📋 Progresión Real 7–8 Jug. (Sin pelota → 1–3 → Partido)</option>
+                <option value="torneo">🏆 Plan Torneo 2-1-2 (Movimientos + Pelota Parada)</option>
+                <option value="tecnica">🎯 Técnica 1–3 jug. (Pase / Conducción / Definición)</option>
                 <option value="jugadas">⭐ Pelota Parada (Laterales / Córners / TL)</option>
                 <option value="movimientos">🏃 Juego por el piso y Movimientos</option>
-                <option value="equilibrado">Equilibrado</option>
-                <option value="tecnica">Técnica (Pase / Conducción)</option>
-                <option value="tactica">Presión y Táctica</option>
+                <option value="tactica">⚡ Transiciones, Funino y Partido</option>
               </select>
             </div>
           </div>
@@ -354,7 +366,7 @@
             <div class="form-field">
               <label for="drill-seccion">Sección de la app *</label>
               <select id="drill-seccion" required>
-                <option value="f5-infantiles">Fútbol 5 Infantiles Competitivo</option>
+                <option value="f6-infantiles">Fútbol 6 Infantiles Competitivo (2-1-2)</option>
                 <option value="futsal">Futsal Completo</option>
               </select>
             </div>
@@ -469,12 +481,12 @@
 
     <!-- Navegación inferior fija para móviles (5 accesos rápidos) -->
     <nav class="bottom-nav" aria-label="Navegación móvil">
-      <button class="bottom-nav-btn active" data-tab="f5-infantiles" type="button">
+      <button class="bottom-nav-btn active" data-tab="f6-infantiles" type="button">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7l3 2.2-1.1 3.6H10.1L9 9.2z" />
         </svg>
-        <span>F5 Inf.</span>
+        <span>F6 Inf.</span>
       </button>
       <button class="bottom-nav-btn" data-tab="futsal" type="button">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -514,12 +526,15 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL DETALLE DE EJERCICIO ==================== -->
-  <div id="modal-detail" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <!-- ==================== MODAL DETALLE DE EJERCICIO (<dialog> nativo) ==================== -->
+  <dialog id="modal-detail" class="p5-dialog" aria-labelledby="detail-title">
     <div class="modal-sheet modal-sheet-lg">
       <div class="modal-header">
         <div class="modal-title-group">
-          <span id="detail-objective-badge" class="badge badge-accent"></span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <span id="detail-objective-badge" class="badge badge-accent"></span>
+            <span id="detail-format-badge" class="badge badge-format"></span>
+          </div>
           <h3 id="detail-title"></h3>
         </div>
         <button class="btn-icon-close" data-close-modal="modal-detail" type="button" aria-label="Cerrar detalle">&times;</button>
@@ -527,10 +542,10 @@
       <div id="detail-body" class="modal-body"></div>
       <div id="detail-footer" class="modal-footer"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL SELECTOR DE EJERCICIO PARA BLOQUE ==================== -->
-  <div id="modal-picker" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
+  <!-- ==================== MODAL SELECTOR DE EJERCICIO PARA BLOQUE (<dialog> nativo) ==================== -->
+  <dialog id="modal-picker" class="p5-dialog" aria-labelledby="picker-title">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
@@ -554,10 +569,10 @@
       </div>
       <div id="picker-list" class="modal-body picker-list"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL GUARDAR SESIÓN FAVORITA ==================== -->
-  <div id="modal-save-session" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="save-session-title">
+  <!-- ==================== MODAL GUARDAR SESIÓN FAVORITA (<dialog> nativo) ==================== -->
+  <dialog id="modal-save-session" class="p5-dialog p5-dialog-sm" aria-labelledby="save-session-title">
     <div class="modal-sheet modal-sheet-sm">
       <div class="modal-header">
         <h3 id="save-session-title">Guardar sesión en favoritos</h3>
@@ -578,7 +593,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==================== MODAL CRONÓMETRO MODO CANCHA ==================== -->
   <div id="modal-timer" class="timer-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="timer-drill-title">
