@@ -2531,12 +2531,19 @@ dialog.p5-dialog.p5-dialog-sm {
   border: 1px solid #1d4ed8;
 }
 
-.section-pill.active {
+.section-pill.active,
+.section-pill.active[data-section-switch="f6-infantiles"],
+.section-pill.active[data-section-switch="futsal"] {
   background: var(--chalk-bg);
+  background-image: none;
   color: #ffffff;
   border: 2px solid var(--ink);
   border-bottom: 5px solid var(--accent-bright);
   box-shadow: 4px 4px 0 var(--ink);
+}
+
+.section-pill.active[data-section-switch="futsal"] {
+  border-bottom-color: var(--gold-bright);
 }
 
 .section-pill.active strong {
@@ -2757,28 +2764,47 @@ dialog.p5-dialog.p5-dialog-sm {
   box-shadow: 2px 2px 0 var(--accent-bright);
 }
 
-.chip-special {
+.chip.chip-special {
   background: var(--gold-soft);
   color: #78350f;
   border-color: #92400e;
 }
 
-.chip-special.active {
+.chip.chip-special:hover {
+  background: #fde68a;
+  color: #451a03;
+}
+
+.chip.chip-special.active {
   background: #92400e;
   color: #ffffff;
   border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--gold-bright);
 }
 
-.chip-movement {
+.chip.chip-movement {
   background: var(--pitch-soft);
   color: #14532d;
   border-color: #166534;
 }
 
-.chip-movement.active {
+.chip.chip-movement:hover {
+  background: #bbf7d0;
+  color: #052e16;
+}
+
+.chip.chip-movement.active {
   background: #14532d;
   color: #ffffff;
   border-color: var(--ink);
+  box-shadow: 2px 2px 0 #4ade80;
+}
+
+@media (min-width: 680px) {
+  .quick-objectives {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .filters-panel {
@@ -3135,10 +3161,39 @@ dialog.p5-dialog::backdrop {
   border-color: #ffffff;
 }
 
-.pitch-legend {
-  color: var(--chalk-muted);
+.pitch-legend,
+.detail-diagram-wrap .pitch-legend {
+  color: #e2e8f0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  background: rgba(11, 22, 40, 0.55);
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+
+.duration-stepper {
+  background: var(--paper-muted);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.stepper-btn {
+  background: var(--paper-card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-weight: 800;
+}
+
+.stepper-btn:hover {
+  background: var(--accent-bright);
+  color: var(--ink);
+}
+
+.stepper-value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 .purpose-callout {
